@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillForge Login</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="main-container">
+
+  <!-- LEFT SIDE -->
+  <div class="left-panel">
+    
+    <img src="assets/logo.jpeg" class="logo" />
+
+    <h1>SkillForge</h1>
+
+    <p>Build Skills. Track Growth,<br>Get Industry Ready.</p>
+
+    <div class="illustration">
+      💻📋🎓
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right-panel">
+
+    <div class="login-box">
+
+      <h2 id="formTitle">Login</h2>
+
+      <!-- SIGNUP FIELD -->
+      <input type="text" id="name" placeholder="Full Name" style="display:none;" />
+
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+
+      <button onclick="handleSubmit()">Continue</button>
+
+      <p id="toggleText">
+        Don't have an account? 
+        <span onclick="toggleForm()">Sign Up</span>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- JS FILE -->
+<script src="js/login.js"></script>
+
+</body>
+</html>
