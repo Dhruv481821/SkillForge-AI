@@ -53,6 +53,12 @@ skillForge/
 
 You need Node.js 20.12 or newer and a running MongoDB server.
 
+Interview feedback also needs [Ollama](https://ollama.com) with a model. It is free and runs on your computer:
+
+```bash
+ollama pull qwen2.5:7b
+```
+
 ### Install dependencies
 
 ```bash
@@ -62,7 +68,7 @@ npm install
 
 ### Settings (optional)
 
-Copy `backend/.env.example` to `backend/.env` to change the database address, port or session length.
+Copy `backend/.env.example` to `backend/.env` to change the database address, port, session length or AI model.
 
 ### Load the questions
 
@@ -85,7 +91,6 @@ Open `index.html` using Live Server.
 ## 🔮 Future Improvements
 
 - JWT Authentication
-- AI-based Interview Analysis
 - Real Code Compiler
 - User Performance History
 

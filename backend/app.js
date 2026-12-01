@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/auth");
 const quizRoutes = require("./routes/quiz");
+const interviewRoutes = require("./routes/interview");
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/interview", interviewRoutes);
 app.use("/api", quizRoutes);
 
 // ERRORS: keep details in the server log, not in the response
