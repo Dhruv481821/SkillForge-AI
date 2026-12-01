@@ -30,6 +30,16 @@
       <div id="scoreSection" class="grid grid-cols-2 gap-6 mb-6">
         <!-- Dynamic scores will come here -->
       </div>
+
+      <div id="historySection" class="hidden">
+        <h3 class="text-xl mb-3">Past attempts</h3>
+        <table class="w-full bg-[#1e293b] rounded text-left">
+          <thead class="text-gray-400">
+            <tr><th class="p-3">Date</th><th class="p-3">Technical</th><th class="p-3">Communication</th></tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- CODING -->
@@ -69,30 +79,76 @@
   if (!user || !token) {
     // Also clears data saved by the old version, which included the password
     localStorage.removeItem("user");
-    localStorage.removeItem("result");
     window.location.href = "index.html";
   } else {
     document.getElementById("username").innerText = user.name;
+    loadHistory();
   }
 
-  // LOAD RESULT (REAL DATA)
-  const result = JSON.parse(localStorage.getItem("result"));
+  // LOAD HISTORY
+  function percent(score, total) {
+    return total ? Math.round((score / total) * 100) : 0;
+  }
 
-  if (result) {
-    document.getElementById("scoreSection").innerHTML = `
+  function showMessage(text) {
+    document.getElementById("scoreSection").innerHTML =
+      `<div class="bg-[#1e293b] p-6 rounded col-span-2 text-center">${text}</div>`;
+  }
+
+  function scoreCard(title, color, attempts, prefix) {
+    const values = attempts.map(a => percent(a[`${prefix}Score`], a[`${prefix}Total`]));
+    const average = Math.round(values.reduce((sum, v) => sum + v, 0) / values.length);
+
+    return `
       <div class="bg-[#1e293b] p-6 rounded">
-        Technical Score: <span class="text-blue-400">${result.techScore}</span>
-      </div>
-      <div class="bg-[#1e293b] p-6 rounded">
-        Communication Score: <span class="text-green-400">${result.commScore}</span>
+        ${title}: <span class="${color} text-2xl font-bold">${values[0]}%</span>
+        <p class="text-gray-400 text-sm mt-2">
+          Average ${average}% · Best ${Math.max(...values)}% · ${values.length} attempt(s)
+        </p>
       </div>
     `;
-  } else {
-    document.getElementById("scoreSection").innerHTML = `
-      <div class="bg-[#1e293b] p-6 rounded col-span-2 text-center">
-        No test taken yet. Click "Start Test"
-      </div>
-    `;
+  }
+
+  async function loadHistory() {
+    showMessage("Loading scores...");
+
+    try {
+      const res = await fetch("http://localhost:5000/api/attempts", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+
+      if (res.status === 401) {
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+        return;
+      }
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+
+      const attempts = await res.json();
+
+      if (attempts.length === 0) {
+        showMessage('No test taken yet. Click "Start Test"');
+        return;
+      }
+
+      document.getElementById("scoreSection").innerHTML =
+        scoreCard("Technical", "text-blue-400", attempts, "tech") +
+        scoreCard("Communication", "text-green-400", attempts, "comm");
+
+      document.getElementById("historyRows").innerHTML = attempts.map(a => `
+        <tr class="border-t border-gray-700">
+          <td class="p-3">${new Date(a.submittedAt).toLocaleString()}</td>
+          <td class="p-3">${a.techScore}/${a.techTotal} (${percent(a.techScore, a.techTotal)}%)</td>
+          <td class="p-3">${a.commScore}/${a.commTotal} (${percent(a.commScore, a.commTotal)}%)</td>
+        </tr>
+      `).join("");
+      document.getElementById("historySection").classList.remove("hidden");
+
+    } catch (err) {
+      showMessage("⚠️ Could not load your scores");
+      console.error(err);
+    }
   }
 
   // TAB SWITCH
@@ -114,7 +170,6 @@
 
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    localStorage.removeItem("result");
     window.location.href = "index.html";
   }
 

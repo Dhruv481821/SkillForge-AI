@@ -12,6 +12,9 @@ async function connect(uri) {
   await db.collection("users").createIndex({ email: 1 }, { unique: true });
   // MongoDB deletes sessions by itself once expiresAt has passed
   await db.collection("sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+  // History lookups, and cleanup of tests that were never submitted
+  await db.collection("attempts").createIndex({ userId: 1, submittedAt: -1 });
+  await db.collection("attempts").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 }
 
 function collection(name) {

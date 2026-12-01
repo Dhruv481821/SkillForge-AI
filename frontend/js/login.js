@@ -46,10 +46,9 @@ async function handleSubmit() {
     }
 
     if (isLogin) {
-      // Save session (no password) and drop any previous user's score
+      // Save session (no password)
       localStorage.setItem("user", JSON.stringify(data.user));
       localStorage.setItem("token", data.token);
-      localStorage.removeItem("result");
 
       window.location.href = "dashboard.html";
     } else {

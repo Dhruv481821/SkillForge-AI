@@ -64,6 +64,12 @@ npm install
 
 Copy `backend/.env.example` to `backend/.env` to change the database address, port or session length.
 
+### Load the questions
+
+```bash
+npm run seed
+```
+
 ### Start backend server
 
 ```bash
