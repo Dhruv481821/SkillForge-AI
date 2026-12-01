@@ -40,14 +40,16 @@ async function handleSubmit() {
 
     const data = await res.json();
 
-    if (isLogin) {
-      if (data.message === "Invalid credentials") {
-        alert("Invalid login");
-        return;
-      }
+    if (!res.ok) {
+      alert(data.message || "Something went wrong");
+      return;
+    }
 
-      // Save real user from backend
-      localStorage.setItem("user", JSON.stringify(data));
+    if (isLogin) {
+      // Save session (no password) and drop any previous user's score
+      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("token", data.token);
+      localStorage.removeItem("result");
 
       window.location.href = "dashboard.html";
     } else {

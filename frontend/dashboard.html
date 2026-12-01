@@ -64,8 +64,12 @@
 <script>
   // LOAD USER
   const user = JSON.parse(localStorage.getItem("user"));
+  const token = localStorage.getItem("token");
 
-  if (!user) {
+  if (!user || !token) {
+    // Also clears data saved by the old version, which included the password
+    localStorage.removeItem("user");
+    localStorage.removeItem("result");
     window.location.href = "index.html";
   } else {
     document.getElementById("username").innerText = user.name;
@@ -98,8 +102,19 @@
   }
 
   // LOGOUT
-  function logout() {
+  async function logout() {
+    try {
+      await fetch("http://localhost:5000/api/auth/logout", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+    } catch (err) {
+      console.error(err); // still log out locally if the server is down
+    }
+
     localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    localStorage.removeItem("result");
     window.location.href = "index.html";
   }
 

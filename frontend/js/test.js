@@ -1,4 +1,13 @@
 let questions = [];
+const token = localStorage.getItem("token");
+
+// Send the user to login if there is no valid session
+function goToLogin() {
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
+  localStorage.removeItem("result");
+  window.location.href = "login.html";
+}
 
 // LOAD QUESTIONS
 async function loadQuestions() {
@@ -7,7 +16,13 @@ async function loadQuestions() {
   `;
 
   try {
-    const res = await fetch("http://localhost:5000/api/questions");
+    const res = await fetch("http://localhost:5000/api/questions", {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+
+    if (res.status === 401) return goToLogin();
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+
     questions = await res.json();
 
     let html = "";
@@ -86,10 +101,14 @@ async function submitTest() {
     const res = await fetch("http://localhost:5000/api/submit", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
       },
       body: JSON.stringify({ answers })
     });
+
+    if (res.status === 401) return goToLogin();
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
     const data = await res.json();
 
@@ -104,4 +123,8 @@ async function submitTest() {
 }
 
 // INIT
-loadQuestions();
+if (token) {
+  loadQuestions();
+} else {
+  goToLogin();
+}
