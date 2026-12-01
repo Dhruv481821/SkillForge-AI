@@ -51,11 +51,18 @@ skillForge/
 
 ## 🚀 Run Project
 
+You need Node.js 20.12 or newer and a running MongoDB server.
+
 ### Install dependencies
 
 ```bash
+cd backend
 npm install
 ```
+
+### Settings (optional)
+
+Copy `backend/.env.example` to `backend/.env` to change the database address, port or session length.
 
 ### Start backend server
 
@@ -71,7 +78,6 @@ Open `index.html` using Live Server.
 
 ## 🔮 Future Improvements
 
-- MongoDB Integration
 - JWT Authentication
 - AI-based Interview Analysis
 - Real Code Compiler

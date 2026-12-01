@@ -1,0 +1,25 @@
+const { MongoClient } = require("mongodb");
+
+let client;
+let db;
+
+async function connect(uri) {
+  client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
+  await client.connect();
+  db = client.db();
+
+  // One account per email
+  await db.collection("users").createIndex({ email: 1 }, { unique: true });
+  // MongoDB deletes sessions by itself once expiresAt has passed
+  await db.collection("sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+}
+
+function collection(name) {
+  return db.collection(name);
+}
+
+async function close() {
+  await client.close();
+}
+
+module.exports = { connect, collection, close };
