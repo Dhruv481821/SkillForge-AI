@@ -86,6 +86,51 @@ function updateProgress() {
   document.getElementById("progressBar").style.width = percent + "%";
 }
 
+// Ask before throwing away answers that haven't been submitted
+function confirmLeave() {
+  const submitted = document.getElementById("submitButton").classList.contains("hidden");
+  const answered = document.querySelector("input[type=radio]:checked");
+
+  return submitted || !answered || confirm("Leave the test? Your answers will be lost.");
+}
+
+// ANSWER REVIEW (shown after submitting)
+function showReview(result) {
+  const score = result.techScore + result.commScore;
+  const total = result.techTotal + result.commTotal;
+
+  const items = result.review.map((r, index) => `
+    <div class="bg-[#0f172a] p-5 rounded-xl border-l-4 ${r.correct ? "border-green-500" : "border-red-500"}">
+      <p class="mb-2 font-semibold">Q${index + 1}. ${escapeHtml(r.question)}</p>
+      <p class="${r.correct ? "text-green-400" : "text-red-400"}">
+        ${r.correct ? "✅" : "❌"} Your answer: ${escapeHtml(r.yourAnswer ?? "No answer")}
+      </p>
+      ${r.correct ? "" : `<p class="text-green-400">Correct answer: ${escapeHtml(r.answer)}</p>`}
+    </div>
+  `).join("");
+
+  document.getElementById("quiz").innerHTML = `
+    <div class="text-center">
+      <p class="text-2xl font-bold">You scored ${score} out of ${total}</p>
+      <p class="text-gray-400 mt-1">
+        Technical ${result.techScore}/${result.techTotal} · Communication ${result.commScore}/${result.commTotal}
+      </p>
+    </div>
+    ${items}
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="dashboard.html" class="flex-1 text-center bg-blue-600 hover:bg-blue-500 py-3 rounded-lg font-semibold">
+        Back to dashboard
+      </a>
+      <a href="test.html" class="flex-1 text-center bg-[#334155] hover:bg-[#475569] py-3 rounded-lg font-semibold">
+        Take another test
+      </a>
+    </div>
+  `;
+
+  document.getElementById("submitButton").classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+
 // SUBMIT TEST
 async function submitTest() {
   if (!attemptId || submitting) return;
@@ -129,7 +174,7 @@ async function submitTest() {
     }
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
-    window.location.href = "dashboard.html";
+    showReview(await res.json());
 
   } catch (err) {
     submitting = false;

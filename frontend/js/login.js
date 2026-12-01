@@ -5,6 +5,7 @@ function toggleForm() {
 
   document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
   document.getElementById("name").style.display = isLogin ? "none" : "block";
+  document.getElementById("password").placeholder = isLogin ? "Password" : "Password (8+ characters)";
 
   document.getElementById("toggleText").innerHTML = isLogin
     ? `Don't have an account? <span onclick="toggleForm()">Sign Up</span>`

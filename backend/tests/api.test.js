@@ -79,6 +79,16 @@ test("register validates input and rejects duplicate emails", async () => {
   assert.equal((await call("/api/auth/register", { body: { email: user.email } })).status, 400);
 });
 
+test("register rejects bad emails and short passwords", async () => {
+  const register = body => call("/api/auth/register", { body: { name: "Test", ...body } });
+
+  for (const email of ["plain", "a@b", "two words@example.test"]) {
+    assert.equal((await register({ email, password })).status, 400, email);
+  }
+  assert.equal((await register({ email: "short@example.test", password: "1234567" })).status, 400);
+  assert.equal((await register({ email: "short@example.test", password: "12345678" })).status, 201);
+});
+
 test("login never returns the password, and logout ends the session", async () => {
   const email = "login@example.test";
   await signIn(email);
@@ -120,12 +130,32 @@ test("a quiz attempt is scored once and saved to history", async () => {
   const submit = { token, body: { attemptId: body.attemptId, answers } };
   const first = await call("/api/submit", submit);
 
-  assert.deepEqual(first.body, { techScore: 5, techTotal: 5, commScore: 5, commTotal: 5 });
+  const { review, ...scores } = first.body;
+  assert.deepEqual(scores, { techScore: 5, techTotal: 5, commScore: 5, commTotal: 5 });
+  assert.deepEqual(review.map(r => r.question), body.questions.map(q => q.question));
+  assert.ok(review.every(r => r.correct && r.yourAnswer === r.answer));
   assert.equal((await call("/api/submit", submit)).status, 409);
   assert.equal((await call("/api/attempts", { token })).body.length, 1);
 
   const other = await signIn("other@example.test");
   assert.equal((await call("/api/attempts", { token: other })).body.length, 0);
+});
+
+test("the review shows wrong and missing answers", async () => {
+  const token = await signIn("review@example.test");
+  const { body } = await call("/api/questions", { token });
+  const [first] = body.questions;
+  const { answer } = bank.find(q => q.id === first.id);
+  const wrong = first.options.find(option => option !== answer);
+
+  const res = await call("/api/submit", {
+    token,
+    body: { attemptId: body.attemptId, answers: { [first.id]: wrong } }
+  });
+
+  assert.deepEqual(res.body.review[0], { question: first.question, yourAnswer: wrong, answer, correct: false });
+  assert.equal(res.body.review[1].yourAnswer, null);
+  assert.equal(res.body.review.length, 10);
 });
 
 test("interview feedback checks input, limits the score and reports failures", async () => {

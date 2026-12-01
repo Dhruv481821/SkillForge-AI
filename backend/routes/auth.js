@@ -5,6 +5,9 @@ const auth = require("../auth");
 
 const router = express.Router();
 
+const MIN_PASSWORD = 8;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function isFilled(value) {
   return typeof value === "string" && value.trim() !== "";
 }
@@ -19,6 +22,14 @@ router.post("/register", async (req, res) => {
 
   if (!isFilled(name) || !isFilled(email) || !isFilled(password)) {
     return res.status(400).json({ message: "Please fill all fields" });
+  }
+
+  if (!EMAIL_PATTERN.test(email.trim())) {
+    return res.status(400).json({ message: "Enter a valid email address" });
+  }
+
+  if (password.length < MIN_PASSWORD) {
+    return res.status(400).json({ message: `Password must be at least ${MIN_PASSWORD} characters` });
   }
 
   const created = await users.create({

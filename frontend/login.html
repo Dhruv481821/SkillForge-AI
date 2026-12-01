@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SkillForge Login</title>
+  <meta name="description" content="Log in or sign up to SkillForge.">
+  <meta property="og:title" content="SkillForge Login">
+  <meta property="og:description" content="Log in or sign up to SkillForge.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
@@ -32,13 +36,17 @@
 
       <h2 id="formTitle">Login</h2>
 
+      <form id="authForm" novalidate onsubmit="event.preventDefault(); handleSubmit()">
+
       <!-- SIGNUP FIELD -->
       <input type="text" id="name" placeholder="Full Name" style="display:none;" />
 
       <input type="email" id="email" placeholder="Email" />
       <input type="password" id="password" placeholder="Password" />
 
-      <button onclick="handleSubmit()">Continue</button>
+      <button type="submit">Continue</button>
+
+      </form>
 
       <p id="toggleText">
         Don't have an account? 

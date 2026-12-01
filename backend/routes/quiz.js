@@ -58,20 +58,29 @@ router.post("/submit", requireAuth, async (req, res) => {
 
   const scores = { techScore: 0, techTotal: 0, commScore: 0, commTotal: 0 };
   const given = {};
+  const review = [];
 
-  for (const q of await questions.findByIds(attempt.questionIds)) {
+  const found = await questions.findByIds(attempt.questionIds);
+  const byId = new Map(found.map(q => [q._id, q]));
+
+  // Same order as the questions were shown
+  for (const q of attempt.questionIds.map(id => byId.get(id)).filter(Boolean)) {
     const prefix = q.category === "Technical" ? "tech" : "comm";
     scores[`${prefix}Total`]++;
 
     if (typeof answers[q._id] === "string") given[q._id] = answers[q._id];
-    if (given[q._id] === q.answer) scores[`${prefix}Score`]++;
+    const correct = given[q._id] === q.answer;
+    if (correct) scores[`${prefix}Score`]++;
+
+    review.push({ question: q.question, yourAnswer: given[q._id] ?? null, answer: q.answer, correct });
   }
 
   if (!await attempts.finish(attempt._id, given, scores)) {
     return res.status(409).json({ message: "This test has expired or was already submitted" });
   }
 
-  res.json(scores);
+  // Correct answers are sent only now, after the attempt is closed
+  res.json({ ...scores, review });
 });
 
 // HISTORY

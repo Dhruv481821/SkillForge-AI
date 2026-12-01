@@ -6,8 +6,8 @@ SkillForge AI is a full-stack skill assessment platform for students. Take a qui
 
 ## ✨ Features
 
-- **Accounts:** sign up and log in, with hashed passwords, expiring sessions and a login attempt limit
-- **Skill test:** 10 random questions per attempt from a bank of 60 (Technical and Communication)
+- **Accounts:** sign up and log in (passwords of 8 or more characters), with hashed passwords, expiring sessions and a login attempt limit
+- **Skill test:** 10 random questions per attempt from a bank of 60 (Technical and Communication), with an answer review afterwards
 - **Dashboard:** latest, average and best scores, plus your past attempts
 - **Coding practice:** five JavaScript problems checked against test cases, with a time limit
 - **Interview practice:** a score, strengths and improvements from an AI model running on your computer

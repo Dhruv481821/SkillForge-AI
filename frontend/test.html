@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skill Test</title>
+  <meta name="description" content="A 10 question technical and communication skill test.">
+  <meta property="og:title" content="Skill Test">
+  <meta property="og:description" content="A 10 question technical and communication skill test.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-[#0f172a] text-white flex justify-center items-center min-h-screen p-3">
 
   <div class="w-full max-w-3xl bg-[#1e293b] p-5 sm:p-8 rounded-2xl shadow-2xl">
+
+    <a href="dashboard.html" onclick="return confirmLeave()"
+      class="inline-block mb-4 text-blue-400 hover:underline">← Back to dashboard</a>
 
     <!-- HEADER -->
     <div class="text-center mb-6">
@@ -28,7 +35,7 @@
     <div id="quiz" class="space-y-6"></div>
 
     <!-- BUTTON -->
-    <button onclick="submitTest()"
+    <button id="submitButton" onclick="submitTest()"
       class="w-full mt-6 bg-blue-600 hover:bg-blue-500 py-3 rounded-lg font-semibold transition">
       🚀 Submit Test
     </button>
