@@ -1,7 +1,7 @@
 // INTERVIEW PRACTICE TAB
 // Wrapped in a function so its names don't clash with the other scripts
 (() => {
-  const API = "http://localhost:5000/api/interview";
+  const API = `${API_URL}/api/interview`;
 
   const select = document.getElementById("interviewSelect");
   const answerBox = document.getElementById("interviewAnswer");

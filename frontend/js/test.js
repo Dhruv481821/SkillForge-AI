@@ -24,7 +24,7 @@ async function loadQuestions() {
   `;
 
   try {
-    const res = await fetch("http://localhost:5000/api/questions", {
+    const res = await fetch(`${API_URL}/api/questions`, {
       headers: { "Authorization": `Bearer ${token}` }
     });
 
@@ -112,7 +112,7 @@ async function submitTest() {
   submitting = true;
 
   try {
-    const res = await fetch("http://localhost:5000/api/submit", {
+    const res = await fetch(`${API_URL}/api/submit`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -125,3 +125,41 @@ button:hover {
   font-weight: bold;
   cursor: pointer;
 }
+
+/* PHONES AND SMALL WINDOWS */
+@media (max-width: 920px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .main-container {
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+  }
+
+  .right-panel {
+    padding: 30px 16px;
+  }
+
+  .logo {
+    width: 110px;
+  }
+
+  .illustration {
+    display: none;
+  }
+
+  /* 16px stops phones zooming in when a field is tapped */
+  input {
+    font-size: 16px;
+  }
+}

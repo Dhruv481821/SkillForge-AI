@@ -1,12 +1,13 @@
 const express = require("express");
 const cors = require("cors");
+const { allowedOrigins } = require("./config");
 const authRoutes = require("./routes/auth");
 const quizRoutes = require("./routes/quiz");
 const interviewRoutes = require("./routes/interview");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // TEST ROUTE

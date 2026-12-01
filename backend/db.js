@@ -21,8 +21,13 @@ function collection(name) {
   return db.collection(name);
 }
 
+// Used by the tests to remove their throwaway database
+async function drop() {
+  await db.dropDatabase();
+}
+
 async function close() {
   await client.close();
 }
 
-module.exports = { connect, collection, close };
+module.exports = { connect, collection, drop, close };

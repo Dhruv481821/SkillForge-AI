@@ -22,8 +22,8 @@ async function handleSubmit() {
   }
 
   const url = isLogin
-    ? "http://localhost:5000/api/auth/login"
-    : "http://localhost:5000/api/auth/register";
+    ? `${API_URL}/api/auth/login`
+    : `${API_URL}/api/auth/register`;
 
   const body = isLogin
     ? { email, password }
