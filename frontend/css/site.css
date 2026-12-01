@@ -1,0 +1,31 @@
+/* Shared styles, mainly for keyboard users */
+:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  background: #ffffff;
+  color: #000000;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+}

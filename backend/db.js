@@ -15,6 +15,9 @@ async function connect(uri) {
   // History lookups, and cleanup of tests that were never submitted
   await db.collection("attempts").createIndex({ userId: 1, submittedAt: -1 });
   await db.collection("attempts").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+  // One-time links and old error records clean themselves up
+  await db.collection("tokens").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+  await db.collection("errors").createIndex({ createdAt: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 });
 }
 
 function collection(name) {

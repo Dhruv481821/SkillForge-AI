@@ -11,6 +11,9 @@ SkillForge AI is a full-stack skill assessment platform for students. Take a qui
 - **Dashboard:** latest, average and best scores, plus your past attempts
 - **Coding practice:** five JavaScript problems checked against test cases, with a time limit
 - **Interview practice:** a score, strengths and improvements from an AI model running on your computer
+- **Account settings:** change your name or password, reset a forgotten password, confirm your email, or delete your account
+- **Admin panel:** manage questions, read contact messages and see recent server errors
+- **Information pages:** home, help, about, contact, privacy, terms and a "page not found" page
 
 ---
 
@@ -74,6 +77,35 @@ Open `frontend/index.html` with the Live Server extension in VS Code. Opening th
 
 ---
 
+## 📧 Email links
+
+No email service is connected. Confirmation and password reset links are printed in the backend terminal.
+
+---
+
+## 🛠️ Admin
+
+Sign up in the app, then run this in `backend`:
+
+```bash
+npm run make-admin -- you@example.com
+```
+
+An **Admin** link then appears on your dashboard. Questions changed there are kept when you run `npm run seed` again.
+
+---
+
+## 💾 Backups
+
+```bash
+npm run backup
+npm run restore -- backups/<folder> --replace
+```
+
+Backups are saved in `backend/backups`. They are not run automatically. They contain user data and password hashes, so keep them private. Git ignores them. `--replace` overwrites the current data.
+
+---
+
 ## ⚙️ Settings
 
 All settings are optional. To change one, copy `backend/.env.example` to `backend/.env`.
@@ -83,6 +115,9 @@ All settings are optional. To change one, copy `backend/.env.example` to `backen
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/skillforge` | Database address |
 | `PORT` | `5000` | Backend port |
 | `ALLOWED_ORIGINS` | `http://localhost:5500,http://127.0.0.1:5500` | Web addresses allowed to call the API |
+| `APP_URL` | `http://localhost:5500` | Address of the web pages, used in emailed links |
+| `SIGNUPS_PER_HOUR` | `10` | Signup limit per computer |
+| `REQUESTS_PER_15_MIN` | `600` | Overall request limit per computer |
 | `SESSION_HOURS` | `24` | How long a login lasts |
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama address |
 | `OLLAMA_MODEL` | `qwen2.5:7b` | Model used for feedback |
@@ -134,6 +169,10 @@ skillForge/
 - Coding results are checked in the browser and are not saved, so they can be faked.
 - AI feedback is a practice aid. Its scores are not exact.
 - The app is not deployed yet.
+- No real email is sent yet.
+- Rate limits reset when the server restarts.
+- Safety headers cover the API only. The web host must add them for the pages, and must be set to show `404.html`.
+- The privacy and terms pages are a plain draft, not legal advice.
 
 ---
 

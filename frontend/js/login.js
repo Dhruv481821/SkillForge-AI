@@ -8,8 +8,8 @@ function toggleForm() {
   document.getElementById("password").placeholder = isLogin ? "Password" : "Password (8+ characters)";
 
   document.getElementById("toggleText").innerHTML = isLogin
-    ? `Don't have an account? <span onclick="toggleForm()">Sign Up</span>`
-    : `Already have an account? <span onclick="toggleForm()">Login</span>`;
+    ? `Don't have an account? <button type="button" class="link-button" onclick="toggleForm()">Sign Up</button>`
+    : `Already have an account? <button type="button" class="link-button" onclick="toggleForm()">Login</button>`;
 }
 
 async function handleSubmit() {
@@ -53,7 +53,7 @@ async function handleSubmit() {
 
       window.location.href = "dashboard.html";
     } else {
-      alert("Signup successful! Please login.");
+      alert("Signup successful! Please login. A link to confirm your email has been sent.");
       toggleForm();
     }
 

@@ -9,6 +9,24 @@ if (!user || !token) {
 } else {
   document.getElementById("username").innerText = user.name;
   loadHistory();
+  loadAccountDetails();
+}
+
+// ACCOUNT: current name, email reminder and admin link
+async function loadAccountDetails() {
+  try {
+    const res = await fetch(`${API_URL}/api/account`, {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    if (!res.ok) return;
+
+    const account = await res.json();
+    document.getElementById("username").innerText = account.name;
+    document.getElementById("verifyBanner").classList.toggle("hidden", account.emailVerified);
+    document.getElementById("adminLink").classList.toggle("hidden", !account.isAdmin);
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 // LOAD HISTORY
@@ -81,6 +99,12 @@ async function loadHistory() {
 function showTab(tab) {
   document.querySelectorAll(".tab").forEach(t => t.classList.add("hidden"));
   document.getElementById(tab).classList.remove("hidden");
+
+  // Tells screen readers which section is open
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    if (button.dataset.tab === tab) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
 }
 
 // LOGOUT

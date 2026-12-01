@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const { promisify } = require("util");
 const sessions = require("./models/sessions");
+const users = require("./models/users");
 
 const scrypt = promisify(crypto.scrypt);
 
@@ -27,6 +28,19 @@ async function requireAuth(req, res, next) {
 
   req.token = token;
   req.userId = session.userId;
+  next();
+}
+
+// Use after requireAuth
+async function loadUser(req, res, next) {
+  req.user = await users.findById(req.userId);
+  if (!req.user) return res.status(401).json({ message: "Please login again" });
+  next();
+}
+
+// Use after loadUser
+function requireAdmin(req, res, next) {
+  if (req.user.role !== "admin") return res.status(403).json({ message: "Admins only" });
   next();
 }
 
@@ -58,6 +72,8 @@ module.exports = {
   hashPassword,
   passwordMatches,
   requireAuth,
+  loadUser,
+  requireAdmin,
   takeLoginAttempt,
   clearLoginAttempts
 };

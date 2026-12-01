@@ -19,7 +19,7 @@ body {
 .main-container {
   display: flex;
   width: 900px;
-  height: 500px;
+  min-height: 540px;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
@@ -87,7 +87,6 @@ input {
   margin: 10px 0;
   border-radius: 8px;
   border: 1px solid #ccc;
-  outline: none;
   transition: 0.2s;
 }
 
@@ -120,10 +119,50 @@ button:hover {
   font-size: 14px;
 }
 
-.login-box span {
-  color: #667eea;
+.login-box a,
+.link-button {
+  color: #4c51bf;
   font-weight: bold;
-  cursor: pointer;
+}
+
+/* A button that looks like a link */
+button.link-button {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  font-size: inherit;
+}
+
+button.link-button:hover {
+  transform: none;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+.login-box .small-links {
+  font-size: 12px;
+  color: #555;
+}
+
+.login-box .small-links a {
+  font-weight: normal;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 3px solid #1a202c;
+  outline-offset: 2px;
+}
+
+/* Read by screen readers, hidden from view */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 /* PHONES AND SMALL WINDOWS */

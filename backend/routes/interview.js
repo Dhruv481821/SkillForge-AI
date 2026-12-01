@@ -1,7 +1,11 @@
 const express = require("express");
 const questions = require("../data/interviewQuestions");
 const { interviewFeedback } = require("../ai");
+const errors = require("../models/errors");
+const limit = require("../limit");
 const { requireAuth } = require("../auth");
+
+const feedbackLimit = limit("feedback", 30, 15, req => req.userId.toString());
 
 const router = express.Router();
 
@@ -15,7 +19,7 @@ router.get("/questions", requireAuth, (req, res) => {
   res.json(questions);
 });
 
-router.post("/feedback", requireAuth, async (req, res) => {
+router.post("/feedback", requireAuth, feedbackLimit, async (req, res) => {
   const { questionId, answer } = req.body || {};
   const question = questions.find(q => q.id === questionId);
   const text = typeof answer === "string" ? answer.trim() : "";
@@ -40,6 +44,7 @@ router.post("/feedback", requireAuth, async (req, res) => {
     res.json(await interviewFeedback(question.question, text));
   } catch (err) {
     console.error("Feedback failed:", err.message);
+    await errors.record(err, req);
     res.status(503).json({ message: "Feedback is unavailable. Check that Ollama is running" });
   } finally {
     busy.delete(user);

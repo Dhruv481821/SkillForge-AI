@@ -1,6 +1,13 @@
 const config = require("./config");
 const db = require("./db");
 const app = require("./app");
+const errors = require("./models/errors");
+
+// Record anything that slips through, instead of losing it
+process.on("unhandledRejection", err => {
+  console.error(err);
+  errors.record(err);
+});
 
 async function start() {
   await db.connect(config.mongoUri);

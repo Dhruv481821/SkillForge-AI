@@ -12,6 +12,10 @@ module.exports = {
     .split(",")
     .map(origin => origin.trim()),
   mongoUri: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/skillforge",
+  // Where the web pages are served, used in emailed links
+  appUrl: (process.env.APP_URL || "http://localhost:5500").replace(/\/$/, ""),
+  signupsPerHour: Number(process.env.SIGNUPS_PER_HOUR) || 10,
+  requestsPer15Min: Number(process.env.REQUESTS_PER_15_MIN) || 600,
   sessionHours: Number(process.env.SESSION_HOURS) || 24,
   ollamaUrl: process.env.OLLAMA_URL || "http://127.0.0.1:11434",
   ollamaModel: process.env.OLLAMA_MODEL || "qwen2.5:7b"

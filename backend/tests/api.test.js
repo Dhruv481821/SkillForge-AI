@@ -7,6 +7,8 @@ const http = require("node:http");
 const mongoHost = process.env.TEST_MONGODB_HOST || "mongodb://127.0.0.1:27017";
 process.env.MONGODB_URI = `${mongoHost}/skillforge_test_${process.pid}`;
 process.env.ALLOWED_ORIGINS = "http://allowed.test";
+process.env.APP_URL = "http://app.test";
+process.env.SIGNUPS_PER_HOUR = "100";
 
 const password = "dummy-test-value";
 const origin = server => `http://127.0.0.1:${server.address().port}`;

@@ -30,4 +30,11 @@ function remove(token) {
   return sessions().deleteOne({ _id: hashToken(token) });
 }
 
-module.exports = { create, findValid, remove };
+// keepToken leaves the current device logged in
+function removeAllForUser(userId, keepToken) {
+  const filter = { userId };
+  if (keepToken) filter._id = { $ne: hashToken(keepToken) };
+  return sessions().deleteMany(filter);
+}
+
+module.exports = { create, findValid, remove, removeAllForUser };

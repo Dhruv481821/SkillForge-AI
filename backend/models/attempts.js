@@ -51,4 +51,12 @@ function history(userId) {
     .toArray();
 }
 
-module.exports = { start, findOpen, finish, history };
+function removeAllForUser(userId) {
+  return attempts().deleteMany({ userId });
+}
+
+function count() {
+  return attempts().countDocuments({ submittedAt: { $ne: null } });
+}
+
+module.exports = { start, findOpen, finish, history, removeAllForUser, count };

@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node --test",
     "start": "node server.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "make-admin": "node scripts/make-admin.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js"
   },
   "keywords": [],
   "author": "",

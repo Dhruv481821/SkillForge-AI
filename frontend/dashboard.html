@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SkillForge Dashboard</title>
@@ -8,6 +8,7 @@
   <meta property="og:title" content="SkillForge Dashboard">
   <meta property="og:description" content="Your SkillForge scores, coding and interview practice.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -17,17 +18,26 @@
   <div class="md:w-64 md:min-h-screen bg-[#1e293b] p-4 md:p-5">
     <h1 class="text-2xl font-bold mb-3 md:mb-6">SkillForge 🚀</h1>
 
+    <nav aria-label="Dashboard">
     <ul class="flex flex-wrap gap-4 md:block md:space-y-4">
-      <li onclick="showTab('dashboard')" class="cursor-pointer hover:text-blue-400">📊 Dashboard</li>
-      <li onclick="startTest()" class="cursor-pointer hover:text-blue-400">📝 Start Test</li>
-      <li onclick="showTab('coding')" class="cursor-pointer hover:text-blue-400">💻 Coding</li>
-      <li onclick="showTab('interview')" class="cursor-pointer hover:text-blue-400">🎤 Interview</li>
-      <li onclick="logout()" class="cursor-pointer text-red-400">🚪 Logout</li>
+      <li><button type="button" onclick="showTab('dashboard')" data-tab="dashboard" aria-current="page" class="hover:text-blue-400">📊 Dashboard</button></li>
+      <li><button type="button" onclick="startTest()" class="hover:text-blue-400">📝 Start Test</button></li>
+      <li><button type="button" onclick="showTab('coding')" data-tab="coding" class="hover:text-blue-400">💻 Coding</button></li>
+      <li><button type="button" onclick="showTab('interview')" data-tab="interview" class="hover:text-blue-400">🎤 Interview</button></li>
+      <li><a href="account.html" class="hover:text-blue-400">⚙️ Account</a></li>
+      <li id="adminLink" class="hidden"><a href="admin.html" class="hover:text-blue-400">🛠️ Admin</a></li>
+      <li><a href="help.html" class="hover:text-blue-400">❓ Help</a></li>
+      <li><button type="button" onclick="logout()" class="text-red-400">🚪 Logout</button></li>
     </ul>
+    </nav>
   </div>
 
   <!-- MAIN -->
-  <div class="flex-1 min-w-0 p-4 md:p-6">
+  <main class="flex-1 min-w-0 p-4 md:p-6">
+
+    <p id="verifyBanner" class="hidden bg-yellow-900 text-yellow-100 rounded p-3 mb-4">
+      Please confirm your email. <a href="account.html" class="underline">Send the link again</a>
+    </p>
 
     <!-- DASHBOARD -->
     <div id="dashboard" class="tab">
@@ -52,38 +62,38 @@
 
     <!-- CODING -->
     <div id="coding" class="tab hidden">
-      <select id="problemSelect" class="w-full sm:w-auto bg-[#1e293b] p-2 rounded mb-3"></select>
+      <select id="problemSelect" aria-label="Coding problem" class="w-full sm:w-auto bg-[#1e293b] p-2 rounded mb-3"></select>
 
       <h2 id="problemTitle" class="text-xl mb-1"></h2>
       <p id="problemText" class="text-gray-400 mb-3"></p>
 
-      <textarea id="codeInput" rows="10" spellcheck="false"
+      <textarea id="codeInput" aria-label="Your code" rows="10" spellcheck="false"
         class="w-full p-3 bg-black text-green-400 font-mono rounded mb-3"></textarea>
 
       <button id="runButton" class="bg-blue-600 px-4 py-2 rounded disabled:opacity-50">
         Run Code
       </button>
 
-      <p id="summary" class="mt-3"></p>
+      <p id="summary" role="status" class="mt-3"></p>
       <ul id="results" class="mt-2 space-y-2 font-mono text-sm"></ul>
     </div>
 
     <!-- INTERVIEW -->
     <div id="interview" class="tab hidden">
-      <select id="interviewSelect" class="w-full bg-[#1e293b] p-2 rounded mb-3"></select>
+      <select id="interviewSelect" aria-label="Interview question" class="w-full bg-[#1e293b] p-2 rounded mb-3"></select>
 
-      <textarea id="interviewAnswer" rows="8" maxlength="3000" placeholder="Type your answer"
+      <textarea id="interviewAnswer" aria-label="Your answer" rows="8" maxlength="3000" placeholder="Type your answer"
         class="w-full p-3 bg-gray-800 rounded mb-3"></textarea>
 
       <button id="analyzeButton" disabled class="bg-green-600 px-4 py-2 rounded disabled:opacity-50">
         Analyze
       </button>
 
-      <p id="interviewStatus" class="mt-3"></p>
+      <p id="interviewStatus" role="status" class="mt-3"></p>
       <div id="interviewFeedback" class="mt-3"></div>
     </div>
 
-  </div>
+  </main>
 
 <script src="js/config.js"></script>
 <script src="js/dashboard.js"></script>

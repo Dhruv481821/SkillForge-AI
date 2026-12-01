@@ -39,8 +39,9 @@ async function loadQuestions() {
 
     questions.forEach((q, index) => {
       html += `
-        <div class="bg-[#0f172a] p-5 rounded-xl shadow mb-5">
-          
+        <fieldset class="bg-[#0f172a] p-5 rounded-xl shadow mb-5">
+          <legend class="sr-only">Question ${index + 1}</legend>
+
           <p class="mb-3 font-semibold text-lg">
             Q${index + 1}. ${escapeHtml(q.question)}
           </p>
@@ -54,7 +55,7 @@ async function loadQuestions() {
             `).join("")}
           </div>
 
-        </div>
+        </fieldset>
       `;
     });
 
@@ -84,6 +85,7 @@ function updateProgress() {
 
   const percent = (answered / questions.length) * 100;
   document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progress").setAttribute("aria-valuenow", Math.round(percent));
 }
 
 // Ask before throwing away answers that haven't been submitted
